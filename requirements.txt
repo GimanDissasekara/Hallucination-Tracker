@@ -1,0 +1,49 @@
+# ============================================================
+# EXP_03: Multi-View Renderer + Geometry Hallucination Detector
+# ============================================================
+
+# --- Core 3D Rendering ---
+pyrender==0.1.45          # OpenGL-based 3D renderer (multi-view projections)
+trimesh==4.4.1            # Mesh loading (.ply, .obj, .tri) and processing
+pyglet==1.5.29            # Required backend for pyrender (offscreen rendering)
+PyOpenGL==3.1.0
+PyOpenGL-accelerate==3.1.7
+
+# --- Offscreen rendering (no display required) ---
+pyosmesa ; sys_platform == "linux"  # Linux offscreen OSMesa backend
+# On Windows use: set PYOPENGL_PLATFORM=egl  (or use trimesh.viewer.windowed)
+
+# --- Numerical / Scientific ---
+numpy==1.26.4
+scipy==1.13.0
+scikit-image==0.23.2       # SSIM, image quality metrics
+
+# --- Image Processing ---
+Pillow==10.3.0
+opencv-python==4.9.0.80   # View difference maps, edge detection
+
+# --- Geometry / Mesh Metrics ---
+open3d==0.18.0             # Point cloud / normal estimation / curvature
+pyvista==0.43.10           # VTK-based mesh analysis (genus, manifold check)
+trimesh
+scipy
+
+# --- Deep Learning (CLIP-based semantic consistency) ---
+torch==2.3.0
+torchvision==0.18.0
+ftfy==6.1.3
+regex==2024.4.16
+git+https://github.com/openai/CLIP.git  # CLIP for semantic view consistency
+
+# --- Differentiable Rendering (for loss feed-forward) ---
+pytorch3d @ https://dl.fbaipublicfiles.com/pytorch3d/packaging/wheels/py310_cu121_pyt231/pytorch3d-0.7.7-cp310-cp310-linux_x86_64.whl ; sys_platform == "linux"
+# On Windows: install pytorch3d from source or use CPU-only trimesh silhouette loss
+
+# --- Plotting / Visualization ---
+matplotlib==3.9.0
+seaborn==0.13.2
+
+# --- Utilities ---
+tqdm==4.66.4
+colorlog==6.8.2
+rich==13.7.1

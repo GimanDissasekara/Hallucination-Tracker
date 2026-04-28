@@ -1,0 +1,38 @@
+# ===============================
+# Python virtual environment
+# ===============================
+.venv/
+venv/
+.env/
+__pycache__/
+*.pyc
+
+# ===============================
+# Output / experiment results
+# ===============================
+outputs/
+output/
+results/
+logs/
+*.log
+
+# ===============================
+# CLIP / model / large folders
+# ===============================
+CLIP/
+clip/
+models/
+checkpoints/
+weights/
+
+# ===============================
+# OS / IDE
+# ===============================
+.DS_Store
+.vscode/
+.idea/
+
+# ===============================
+# Jupyter
+# ===============================
+.ipynb_checkpoints/
